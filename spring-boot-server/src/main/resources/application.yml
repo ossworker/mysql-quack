@@ -1,0 +1,32 @@
+server:
+  port: 9494
+
+# Database backend configuration
+# Supported backends: duckdb, mysql
+database:
+  backend: duckdb
+
+# DuckDB configuration (used when backend=duckdb)
+duckdb:
+  # DuckDB database path. Use ":memory:" for in-memory, or a file path.
+  path: ":memory:"
+  # Optional: read-only mode
+  read-only: false
+
+# MySQL configuration (used when backend=mysql)
+mysql:
+  host: localhost
+  port: 3306
+  database: quack
+  username: root
+  password: root
+  # Full JDBC URL (overrides host/port/database when set)
+  # url: jdbc:mysql://localhost:3306/quack?useSSL=false&serverTimezone=UTC
+
+quack:
+  # Authentication token for quack protocol connections
+  token: "quack_secret_token"
+  # Maximum number of concurrent sessions
+  max-sessions: 100
+  # Session timeout in minutes
+  session-timeout-minutes: 30

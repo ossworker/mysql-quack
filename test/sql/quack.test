@@ -1,0 +1,21 @@
+# quack extension basic tests
+
+statement ok
+LOAD './build/release/extension/quack/quack.duckdb_extension';
+
+# quack_server_list 应返回空表（尚未启动任何服务）
+query IIIII
+SELECT * FROM quack_server_list();
+----
+
+# 启动本地服务器
+query III
+SELECT listen_uri, listen_url IS NOT NULL, length(auth_token) > 0 FROM quack_serve();
+----
+quack:localhost:4242	true	true
+
+# 停止服务器
+query I
+SELECT status FROM quack_stop('quack:localhost:4242');
+----
+Stopped listening on quack:localhost:4242
